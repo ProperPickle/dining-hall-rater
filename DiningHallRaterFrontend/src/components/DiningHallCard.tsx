@@ -4,16 +4,9 @@ import { Rating } from "react-simple-star-rating";
 import { shortenNumber, calculateAverageRating } from "../Helpers";
 
 export default function DiningHallCard({ location }) {
-  // Rating for the star system
-  const [rating, setRating] = useState(0);
-
   // Rating metrics
   const [averageRating, setAverageRating] = useState(null);
   const [totalRatings, setTotalRatings] = useState(0);
-
-  const handleRating = (rate: number) => {
-    setRating(rate);
-  };
 
   // On initial mount, set average rating, and round it to two decimal places
   useEffect(() => {
@@ -30,9 +23,13 @@ export default function DiningHallCard({ location }) {
         <Card.Body>
           <Card.Title>{location.name}</Card.Title>
           <Card.Text>{location.description}</Card.Text>
-          {averageRating != null && <Card.Text>Average Rating: {averageRating}</Card.Text>}
           <Card.Text>{totalRatings ? `Number of ratings: ${shortenNumber(totalRatings)}` : "No ratings yet!"}</Card.Text>
-          <Rating onClick={handleRating} initialValue={rating}></Rating>
+          <div className="d-flex align-items-center gap-2 mb-2">
+            <Rating readonly allowFraction initialValue={averageRating ?? 0} size={40} />
+            {averageRating != null && (
+              <span className="fw-semibold">{averageRating.toFixed(2)}</span>
+            )}
+          </div>
           <Button variant="primary" size="lg" className="w-25 fw-semibold">Add Review</Button>
         </Card.Body>
       </Card>
