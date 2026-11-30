@@ -1,4 +1,7 @@
 import './DiningHallPopup.css';
+import { useState } from 'react';
+import { Button } from 'react-bootstrap';
+import { Rating } from 'react-simple-star-rating';
 import { calculateAverageRating, shortenNumber } from '../Helpers';
 
 interface DiningHallPopupProps {
@@ -16,9 +19,14 @@ interface DiningHallPopupProps {
 }
 
 const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, address, description}}: DiningHallPopupProps) => {
+    const [rating, setRating] = useState(0);
     const averageRating = num_ratings > 0
         ? calculateAverageRating(num_ratings, sum_ratings)
         : null;
+
+    const handleRating = (rate: number) => {
+        setRating(rate);
+    };
 
     return (
         <article className="dininghall-info-window">
@@ -36,6 +44,12 @@ const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, addr
                         {shortenNumber(num_ratings)} {num_ratings === 1 ? 'rating' : 'ratings'}
                     </p>
                 )}
+                <div className="d-flex flex-column align-items-center gap-3">
+                    <Rating onClick={handleRating} initialValue={rating} />
+                    <Button variant="primary" size="lg" className="w-100 fw-semibold">
+                        Add Review
+                    </Button>
+                </div>
             </div>
         </article>
     );
