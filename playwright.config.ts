@@ -1,16 +1,19 @@
 import { defineConfig, devices } from '@playwright/test';
-
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import path from 'path';
+import dotenv from 'dotenv';
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+// Load env variables from the .env.test file
+dotenv.config({ path: path.resolve(__dirname, '.env.test') });
+const testPort = process.env.TEST_SERVER_PORT || '3001';
+const testClient = process.env.TEST_CLIENT_URL || 'http://localhost:5173';
+const testDatabase = process.env.TEST_DATABASE_URL;
+const frontendDir = path.resolve(__dirname, './DiningHallRaterFrontend');
+const backendDir = path.resolve(__dirname, './DiningHallRaterBackend');
+
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -34,46 +37,65 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
   ],
 
   /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  webServer: [
+     {
+      name: 'Backend',
+      command: process.env.CI ? 'npm start' : 'npm run dev',
+      url: `http://localhost:${testPort}/api/auth/health`,
+      cwd: backendDir,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        ...process.env,
+        PORT: testPort,
+        CLIENT_URL: testClient,
+        DATABASE_URL: testDatabase
+        },
+      stdout: 'pipe',
+      stderr: 'pipe',
+    },
+    {
+      name: 'Frontend',
+      command: 'npm run dev',
+      url: testClient,
+      cwd: frontendDir,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        ...process.env,
+        VITE_API_TARGET_URL: `http://localhost:${testPort}`
+        },
+      stdout: 'pipe',
+      stderr: 'pipe',
+    }
+  ]
+  
 });
