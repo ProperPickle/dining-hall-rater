@@ -1,7 +1,7 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import './Map.css';
 import 'leaflet/dist/leaflet.css';
-import { calculateAverageRating } from '../Helpers';
+import DiningHallPopup from './DiningHallPopup.tsx'
 
 export default function Map({ locations, onMarkerClick }) {
   const uclaPosition = [34.07, -118.44]; // [latitude, longitude]
@@ -20,20 +20,7 @@ export default function Map({ locations, onMarkerClick }) {
           eventHandlers={{ click: () => onMarkerClick(location.location_id) }}
         >
             <Popup>
-                Welcome to {location.name}! <br />
-                {location.address && (
-                  <>
-                    <strong>Address: </strong>{location.address}
-                  </>
-                  )
-                }
-                <br />
-                {location.num_ratings >= 1 && (
-                  <>
-                <strong>Average Rating: </strong>{calculateAverageRating(location.num_ratings, location.sum_ratings)}
-                  </>
-                  )
-                }
+                <DiningHallPopup location={location} />
             </Popup>
         </Marker>
       ))}

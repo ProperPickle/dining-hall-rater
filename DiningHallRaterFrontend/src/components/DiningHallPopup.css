@@ -1,0 +1,36 @@
+.dininghall-info-window {
+  width: min(100%, 320px);
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--blue-50);
+  color: var(--blue-950);
+}
+
+.dininghall-info-image {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.dininghall-info-content {
+  padding: 0.875rem;
+}
+
+.dininghall-info-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.dininghall-info-address,
+.dininghall-info-description,
+.dininghall-info-rating,
+.dininghall-info-rating-count {
+  margin: 0 0 0.5rem;
+}
+
+.dininghall-info-rating-count {
+  color: var(--blue-800);
+  font-size: 0.875rem;
+}
