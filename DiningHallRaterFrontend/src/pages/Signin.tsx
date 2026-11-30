@@ -50,7 +50,7 @@ function Signin({setUser}) {
   };
   
   return (
-    <main className="signin-page">
+    <main aria-label="signin-page" className="signin-page">
       <div className="signin-card">
         <h1 className="signin-title">Welcome back</h1>
         <p className="signin-subtitle">Sign in to your account to continue.</p>
