@@ -1,12 +1,13 @@
 import { test as setup, expect } from '@playwright/test';
 import { clearUsersTable, clearReviewsTable } from './helpers/dbcleanup';
+import { expectValidTestSessionCookie, expectNoTestSessionCookie } from './helpers/cookieValidation';
 import path from 'path';
 
-const testClient = process.env.TEST_CLIENT_URL || "http://localhost:5173";
+const testClient = process.env.TEST_CLIENT_URL || 'http://localhost:5173';
 
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
-setup.describe('sign up testing', () => {
+setup.describe('valid sign up testing', () => {
     setup.beforeEach(async({ request }) => {
         await clearUsersTable();
     });
@@ -15,7 +16,12 @@ setup.describe('sign up testing', () => {
         await clearUsersTable();
     });
 
-    setup('valid sign up', async({ page }) => {
+    // After each valid sign up test, expect session cookie to exist and to match its intended configurations
+    setup.afterEach(async({ context }) => {
+        await expectValidTestSessionCookie(context); 
+    });
+
+    setup('valid sign up', async({ page, context }) => {
         await page.goto(testClient);
         await page.getByRole('button', { name: 'Sign Up'}).click();
         await page.getByRole('textbox', { name: 'Username'}).fill('testaccount');
@@ -23,6 +29,21 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await page.waitForURL(testClient);
+    });
+});
+
+setup.describe('invalid sign up testing', () => {
+    setup.beforeEach(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    setup.afterAll(async({ request }) => {
+        await clearUsersTable();
+    });
+    
+    // After each invalid sign up test, expect no test session cookie
+    setup.afterEach(async({ context}) => {
+        await expectNoTestSessionCookie(context);
     });
 
     setup('too short password length', async({ page }) => {
@@ -126,8 +147,11 @@ setup.describe('sign up testing', () => {
         await page.getByRole('button', { name: 'Create account' }).click();
         await page.waitForURL(testClient);
         
-        // Attempt to sign up with this existing account's email
+        // Sign out and go to sign up page
+        await page.getByRole('button', { name: 'Sign Out'}).click();
         await page.goto(`${testClient}/signup`);
+
+        // Attempt to sign up with this existing account's email
         await page.getByRole('textbox', { name: 'Username'}).fill('differentname');
         await page.getByRole('textbox', { name: 'Email' }).fill('testemail@test.com');
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
@@ -146,8 +170,10 @@ setup.describe('sign up testing', () => {
         await page.getByRole('button', { name: 'Create account' }).click();
         await page.waitForURL(testClient);
 
-        // Attempt to sign up with this existing account's email
+        await page.getByRole('button', { name: 'Sign Out'}).click();
         await page.goto(`${testClient}/signup`);
+
+        // Attempt to sign up with this existing account's email
         await page.getByRole('textbox', { name: 'Username'}).fill('testaccount');
         await page.getByRole('textbox', { name: 'Email' }).fill('differentemail@test.com');
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
@@ -156,13 +182,17 @@ setup.describe('sign up testing', () => {
     });
 });
 
-setup.describe('sign in testing', () => {
+setup.describe('valid sign in testing', () => {
     setup.beforeEach(async({ request }) => {
         await clearUsersTable();
     });
 
     setup.afterAll(async({ request }) => {
         await clearUsersTable();
+    });
+
+    setup.afterEach(async({ context }) => {
+        await expectValidTestSessionCookie(context);
     });
 
     setup('valid sign in', async({ page }) => {
@@ -182,6 +212,20 @@ setup.describe('sign in testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Sign in' }).click();
         await page.waitForURL(testClient);
+    });
+});
+
+setup.describe('invalid sign in testing', () => {
+    setup.beforeEach(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    setup.afterAll(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    setup.afterEach(async({ context }) => {
+        await expectNoTestSessionCookie(context);
     });
     
     setup('sign into non-existent account', async({ page }) => {
@@ -230,5 +274,4 @@ setup.describe('sign in testing', () => {
         await page.getByRole('button', { name: 'Sign in' }).click();
         await expect(page.getByRole('main', { name: 'signin-page' })).toBeVisible();
     });
-
 });
