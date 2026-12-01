@@ -3,6 +3,7 @@ import './Map.css';
 import 'leaflet/dist/leaflet.css';
 import { calculateAverageRating } from '../Helpers';
 import { Rating } from 'react-simple-star-rating';
+import DiningHallPopup from './DiningHallPopup.tsx'
 
 export default function Map({ locations, onMarkerClick }) {
   const uclaPosition = [34.07, -118.44]; // [latitude, longitude]
@@ -29,20 +30,7 @@ export default function Map({ locations, onMarkerClick }) {
             eventHandlers={{ click: () => onMarkerClick(location.location_id) }}
           >
             <Popup>
-              Welcome to {location.name}! <br />
-              {location.address && (
-                <>
-                  <strong>Address: </strong>
-                  {location.address}
-                </>
-              )}
-              <br />
-              {averageRating != null && (
-                <div className="d-flex align-items-center gap-2 mb-2">
-                  <Rating readonly allowFraction initialValue={averageRating} size={24} />
-                  <span className="fw-semibold">{averageRating.toFixed(2)}</span>
-                </div>
-              )}
+                <DiningHallPopup location={location} />
             </Popup>
           </Marker>
         );

@@ -1,4 +1,11 @@
 .leaflet-container {
   width: 100%;
   height: 100%; /* Or 100vh for a full-screen map */
+  background: #c8def7;
+}
+
+.leaflet-control-zoom a,
+.leaflet-control-attribution {
+  color: var(--blue-900) !important;
+  background: var(--blue-50) !important;
 }
