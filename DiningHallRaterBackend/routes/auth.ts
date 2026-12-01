@@ -146,6 +146,7 @@ router.get('/reviews', async (req, res) => {
     try {
         let page = parseInt(req?.query?.page) || 1;
         let perPage = parseInt(req?.query?.perPage) || 10;
+        const locationId = parseInt(req?.query?.locationId) || null;
 
         if (perPage > 10000) {
             perPage = 10000;
@@ -158,7 +159,22 @@ router.get('/reviews', async (req, res) => {
         }
 
         const offset = ((page - 1) * perPage);
-        const selectedReviews = await pool.query('SELECT * FROM reviews ORDER BY created_at LIMIT $1 OFFSET $2', [perPage, offset]);
+        let paramsList = [];
+        let query = `
+            SELECT reviews.*, users.name AS poster_name
+            FROM reviews
+            JOIN users ON reviews.poster_id = users.user_id
+        `;
+
+        if (locationId != null) {
+            paramsList.push(locationId);
+            query += ` WHERE reviews.location_id = $${paramsList.length}`;
+        }
+
+        paramsList.push(perPage, offset);
+        query += ` ORDER BY reviews.created_at DESC LIMIT $${paramsList.length - 1} OFFSET $${paramsList.length}`;
+
+        const selectedReviews = await pool.query(query, paramsList);
         return res.status(200).json({page: page, perPage: perPage, reviews: selectedReviews.rows});
     } catch (reviewsError) {
         return res.status(500).json({message: 'Failed to fetch reviews.'});
@@ -186,7 +202,7 @@ router.post('/reviews', verifyUser, async (req, res) => {
         );
         return res.status(200).json({newReview: newReview.rows[0]});
     } catch (reviewsError) {
-        return res.status(500).json({message: 'Failed to fetch locations.'});
+        return res.status(500).json({message: 'Failed to post review.'});
     }
 })
 
