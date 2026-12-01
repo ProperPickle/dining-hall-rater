@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useRoutes, Navigate } from 'react-router';
-// import { AuthContextProvider } from './context/AuthContext.tsx';
 import Dashboard from './pages/Dashboard.tsx';
 import Signin from './pages/Signin.tsx';
 import Signup from './pages/Signup.tsx';
@@ -9,7 +8,6 @@ import './App.css';
 
 function App() {
   const [user, setUser] = useState(null);
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
