@@ -23,7 +23,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await page.waitForURL(testClient);
-        await page.context().storageState({ path: authFile });
     });
 
     setup('too short password length', async({ page }) => {
@@ -34,7 +33,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('0');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('Password should have between 6 and 50 characters.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
     
     setup('too long password length', async({ page }) => {
@@ -45,7 +43,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('999999999999999999999999999999999999999999999999999999999999999');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('Password should have between 6 and 50 characters.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
     
     setup('too short username length', async({ page }) => {
@@ -56,7 +53,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('Username should have between 3 and 24 non-space characters.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('too long username length', async({ page }) => {
@@ -67,7 +63,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('Username should have between 3 and 24 non-space characters.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('only spaces username', async({ page }) => {
@@ -78,7 +73,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('Username should not have any spaces.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('invalid email for sign up', async({ page }) => {
@@ -89,7 +83,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByRole('main', { name: 'signup-page' })).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('missing username field', async({ page }) => {
@@ -100,7 +93,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByRole('main', { name: 'signup-page' })).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('missing email field', async({ page }) => {
@@ -111,7 +103,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByRole('main', { name: 'signup-page' })).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('missing password field', async({ page }) => {
@@ -122,7 +113,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByRole('main', { name: 'signup-page' })).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('sign up with existing account email', async({ page }) => {
@@ -143,7 +133,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('User already exists. Did you mean to sign in?')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('sign up with existing account username', async({ page }) => {
@@ -164,7 +153,6 @@ setup.describe('sign up testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Create account' }).click();
         await expect(page.getByText('Username is taken.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 });
 
@@ -194,7 +182,6 @@ setup.describe('sign in testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Sign in' }).click();
         await page.waitForURL(testClient);
-        await page.context().storageState({ path: authFile });
     });
     
     setup('sign into non-existent account', async({ page }) => {
@@ -205,7 +192,6 @@ setup.describe('sign in testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Sign in' }).click();
         await expect(page.getByText('Invalid credentials.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('sign in with wrong password', async({ page }) => {
@@ -225,7 +211,6 @@ setup.describe('sign in testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('incorrectpassword');
         await page.getByRole('button', { name: 'Sign in' }).click();
         await expect(page.getByText('Invalid credentials.')).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('sign in with missing email field', async({ page }) => {
@@ -235,7 +220,6 @@ setup.describe('sign in testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
         await page.getByRole('button', { name: 'Sign in' }).click();
         await expect(page.getByRole('main', { name: 'signin-page' })).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
     setup('sign in with missing password field', async({ page }) => {
@@ -245,7 +229,6 @@ setup.describe('sign in testing', () => {
         await page.getByRole('textbox', { name: 'Password' }).fill('');
         await page.getByRole('button', { name: 'Sign in' }).click();
         await expect(page.getByRole('main', { name: 'signin-page' })).toBeVisible();
-        await page.context().storageState({ path: authFile });
     });
 
 });
