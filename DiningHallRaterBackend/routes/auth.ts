@@ -46,12 +46,15 @@ router.post('/signup', async (req, res) => {
         return res.status(400).json({message: 'Please provide all required fields.'});
     }
 
-    const formattedName = name.replace(/\s/g, "");
-    if (formattedName.length < 3 || formattedName.length > 24) {
+    if (name.includes(' ')) {
+         return res.status(422).json({message: 'Username should not have any spaces.'});
+    }
+    
+    if (name.length < 3 || name.length > 24) {
         return res.status(422).json({message: 'Username should have between 3 and 24 non-space characters.'});
     }
 
-    if (password.length < 6 || formattedName.length > 50) {
+    if (password.length < 6 || password.length > 50) {
         return res.status(422).json({message: 'Password should have between 6 and 50 characters.'});
     }
 
