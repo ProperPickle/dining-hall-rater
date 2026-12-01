@@ -15,7 +15,7 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: |
-        npm ci
+        pwd && ls -la package-lock.json && npm ci
         (cd DiningHallRaterBackend && npm ci)
         (cd DiningHallRaterFrontend && npm ci)
     - name: Install Playwright Browsers
