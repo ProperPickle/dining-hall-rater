@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
 import { Button, Card } from "react-bootstrap";
 import { Rating } from "react-simple-star-rating";
 import { shortenNumber, calculateAverageRating } from "../Helpers";
@@ -7,6 +8,7 @@ export default function DiningHallCard({ location }) {
   // Rating metrics
   const [averageRating, setAverageRating] = useState(null);
   const [totalRatings, setTotalRatings] = useState(0);
+  const navigate = useNavigate();
 
   // On initial mount, set average rating, and round it to two decimal places
   useEffect(() => {
@@ -31,6 +33,12 @@ export default function DiningHallCard({ location }) {
             )}
           </div>
           <Button variant="primary" size="lg" className="w-25 fw-semibold">Add Review</Button>
+          <Button 
+            variant="primary" 
+            size="lg" 
+            className="w-30 fw-semibold"
+            onClick={() => navigate(`/dining-halls/${location.location_id}`)}  
+          >View Reviews</Button>
         </Card.Body>
       </Card>
     </>

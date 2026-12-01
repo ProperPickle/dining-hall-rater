@@ -4,6 +4,7 @@ import { useRoutes, Navigate } from 'react-router';
 import Dashboard from './pages/Dashboard.tsx';
 import Signin from './pages/Signin.tsx';
 import Signup from './pages/Signup.tsx';
+import DiningHallReviews from './pages/DiningHallReviews.tsx';
 import './App.css';
 
 function App() {
@@ -51,6 +52,10 @@ function App() {
         {
           path: "signin/",
           element: user ? <Navigate to="/" /> : <Signin setUser={setUser} />
+        },
+        {
+          path: "dining-halls/:id",
+          element: <DiningHallReviews />
         }
 
       ]
