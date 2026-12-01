@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const testClient = process.env.CLIENT_TEST_URL || "http://localhost:5173";
+const testClient = process.env.TEST_CLIENT_URL || "http://localhost:5173";
 
 test('page title', async ({ page }) => {
   await page.goto(testClient);

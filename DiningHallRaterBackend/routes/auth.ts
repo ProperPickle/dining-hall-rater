@@ -227,5 +227,6 @@ router.get('/locations', async (req, res) => {
     }
 })
 
+router.get('/health', (_req, res) => res.sendStatus(200));
 
 export default router;
