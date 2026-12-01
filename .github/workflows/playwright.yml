@@ -22,6 +22,7 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       env:
+        TEST_JWT_SECRET: ${{ secrets.TEST_JWT_SECRET }}
         TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
         TEST_CLIENT_URL: ${{ secrets.TEST_CLIENT_URL }}
         TEST_SERVER_PORT: ${{ secrets.TEST_SERVER_PORT }}

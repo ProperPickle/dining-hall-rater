@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 
 // Load env variables from the .env.test file
 dotenv.config({ path: path.resolve(__dirname, '.env.test') });
+const testJWTSecret = process.env.TEST_JWT_SECRET;
 const testPort = process.env.TEST_SERVER_PORT || '3001';
 const testClient = process.env.TEST_CLIENT_URL || 'http://localhost:5173';
 const testDatabase = process.env.TEST_DATABASE_URL;
@@ -75,7 +76,7 @@ export default defineConfig({
       cwd: backendDir,
       reuseExistingServer: !process.env.CI,
       env: {
-        ...process.env,
+        JWT_SECRET: testJWTSecret,
         PORT: testPort,
         CLIENT_URL: testClient,
         DATABASE_URL: testDatabase
