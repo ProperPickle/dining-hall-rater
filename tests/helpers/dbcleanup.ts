@@ -7,8 +7,6 @@ const pool = new Pool({
 
 export async function clearUsersTable() {
   await pool.query("TRUNCATE TABLE users CASCADE");
-  const { rows } = await pool.query("SELECT COUNT(*)::int AS count FROM users");
-  console.log("users count after truncate:", rows[0].count);
 }
 
 
