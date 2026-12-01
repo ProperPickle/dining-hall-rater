@@ -1,5 +1,13 @@
 {
   "dependencies": {
     "express-rate-limit": "^8.7.5"
-  }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  },
+  "scripts": {}
 }

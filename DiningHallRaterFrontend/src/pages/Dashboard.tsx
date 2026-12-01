@@ -66,7 +66,7 @@ function Dashboard({user, setUser}) {
   };
 
   return (
-    <div className="dashboard-page">
+    <main aria-label="dashboard-page" className="dashboard-page">
       <div className="d-flex justify-content-between align-items-center p-3 flex-shrink-0">
         <div>
           <h1 className="mb-0">Dining Hall Dashboard</h1>
@@ -100,7 +100,7 @@ function Dashboard({user, setUser}) {
           <Map locations={diningHalls} onMarkerClick={handleMarkerClick} />
         </div>
       </div>
-    </div>
+    </main>
   );
 
 }

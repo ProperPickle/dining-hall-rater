@@ -50,7 +50,7 @@ function Signup({setUser}) {
   };
 
   return (
-    <main className='signup-page'>
+    <main aria-label='signup-page' className='signup-page'>
       <div className='signup-card'>
         <h1 className='signup-title'>Create an account</h1>
         <p className='signup-subtitle'>Create an account to leave your own reviews</p>
