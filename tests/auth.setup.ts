@@ -168,3 +168,33 @@ setup.describe('sign up testing', () => {
     });
 });
 
+setup.describe('sign in testing', () => {
+    setup.beforeEach(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    setup.afterAll(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    setup('valid sign in', async({ page }) => {
+        await page.goto(testClient);
+
+        // Begin with a valid sign up
+        await page.getByRole('button', { name: 'Sign Up'}).click();
+        await page.getByRole('textbox', { name: 'Username'}).fill('signinaccount');
+        await page.getByRole('textbox', { name: 'Email' }).fill('signin@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Create account' }).click();
+        await page.waitForURL(testClient);
+
+        // Sign out, then into the same account
+        await page.getByRole('button', { name: 'Sign Out'}).click();
+        await page.getByRole('textbox', { name: 'Email' }).fill('signin@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Sign in' }).click();
+        await page.waitForURL(testClient);
+        await page.context().storageState({ path: authFile });
+    });
+    
+});
