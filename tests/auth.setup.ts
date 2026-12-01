@@ -124,5 +124,47 @@ setup.describe('sign up testing', () => {
         await expect(page.getByRole('main', { name: 'signup-page' })).toBeVisible();
         await page.context().storageState({ path: authFile });
     });
+
+    setup('sign up with existing account email', async({ page }) => {
+        await page.goto(testClient);
+
+        // Begin with a valid sign up
+        await page.getByRole('button', { name: 'Sign Up'}).click();
+        await page.getByRole('textbox', { name: 'Username'}).fill('testaccount');
+        await page.getByRole('textbox', { name: 'Email' }).fill('testemail@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Create account' }).click();
+        await page.waitForURL(testClient);
+        
+        // Attempt to sign up with this existing account's email
+        await page.goto(`${testClient}/signup`);
+        await page.getByRole('textbox', { name: 'Username'}).fill('differentname');
+        await page.getByRole('textbox', { name: 'Email' }).fill('testemail@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Create account' }).click();
+        await expect(page.getByText('User already exists. Did you mean to sign in?')).toBeVisible();
+        await page.context().storageState({ path: authFile });
+    });
+
+    setup('sign up with existing account username', async({ page }) => {
+        await page.goto(testClient);
+
+        // Begin with a valid sign up
+        await page.getByRole('button', { name: 'Sign Up'}).click();
+        await page.getByRole('textbox', { name: 'Username'}).fill('testaccount');
+        await page.getByRole('textbox', { name: 'Email' }).fill('testemail@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Create account' }).click();
+        await page.waitForURL(testClient);
+
+        // Attempt to sign up with this existing account's email
+        await page.goto(`${testClient}/signup`);
+        await page.getByRole('textbox', { name: 'Username'}).fill('testaccount');
+        await page.getByRole('textbox', { name: 'Email' }).fill('differentemail@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Create account' }).click();
+        await expect(page.getByText('Username is taken.')).toBeVisible();
+        await page.context().storageState({ path: authFile });
+    });
 });
 
