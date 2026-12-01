@@ -11,7 +11,7 @@ dotenv.config({ path: path.resolve(__dirname, '.env.test') });
 const testJWTSecret = process.env.TEST_JWT_SECRET;
 const testPort = process.env.TEST_SERVER_PORT || '3001';
 const testClient = process.env.TEST_CLIENT_URL || 'http://localhost:5173';
-const testDatabase = process.env.TEST_DATABASE_URL;
+const testDatabase = process.env.TEST_DATABASE_URL || "errorful connection string";
 const frontendDir = path.resolve(__dirname, './DiningHallRaterFrontend');
 const backendDir = path.resolve(__dirname, './DiningHallRaterBackend');
 
@@ -24,7 +24,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
