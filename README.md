@@ -46,3 +46,28 @@ Run the backend with the following command
 ```
 npm run dev
 ```
+
+## Testing
+To run Playwright tests locally, first navigate to the root directory of the repository and run the following commands.
+```
+npm install
+npx playwright install
+```
+You must then create a .env.test file. Configure its variables in the same structure as the .env.test.example file, making sure to use the keys for the test database and a test JWT key. **DO NOT USE THE DATABASE KEY AND JWT KEY THAT ARE USED IN PRODUCTION.** You can generate a random JWT key at https://randomkeygen.com/jwt-secret.
+
+To run every test, use the following command
+```
+npx playwright test
+```
+
+To run a specific test, use the following command
+```
+npx playwright test < test-file-name, such as newtest.spec.ts >
+```
+
+Alternatively, if you are developing in the VSCode editor, you can install Microsoft's "Playwright Test for VSCode" extension. This adds UI features that makes running individual tests and tracing through isolated test sessions easier.
+
+
+
+
+
