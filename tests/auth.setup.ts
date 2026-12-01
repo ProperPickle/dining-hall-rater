@@ -1,5 +1,5 @@
 import { test as setup, expect } from '@playwright/test';
-import { clearUsersTable, clearReviewsTable } from './helpers/dbcleanup.spec';
+import { clearUsersTable, clearReviewsTable } from './helpers/dbcleanup';
 import path from 'path';
 
 const testClient = process.env.TEST_CLIENT_URL || "http://localhost:5173";
