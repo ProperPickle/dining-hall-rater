@@ -274,3 +274,31 @@ test.describe('invalid sign in testing', () => {
         await expect(page.getByRole('main', { name: 'signin-page' })).toBeVisible();
     });
 });
+
+test.describe('valid account deletion testing', () => {
+    test.beforeEach(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    test.afterAll(async({ request }) => {
+        await clearUsersTable();
+    });
+
+    test.afterEach(async({ context }) => {
+        await expectNoTestSessionCookie(context);
+    });
+
+    test('valid account deletion', async({ page }) => {
+        await page.goto(testClient);
+
+        await page.getByRole('button', { name: 'Sign Up'}).click();
+        await page.getByRole('textbox', { name: 'Username'}).fill('signinaccount');
+        await page.getByRole('textbox', { name: 'Email' }).fill('signin@test.com');
+        await page.getByRole('textbox', { name: 'Password' }).fill('testpassword12345');
+        await page.getByRole('button', { name: 'Create account' }).click();
+        await page.waitForURL(testClient);
+
+        await page.getByRole('button', { name: 'Delete Account'}).click();
+        await page.waitForURL(`${testClient}/signup`);
+    });
+});

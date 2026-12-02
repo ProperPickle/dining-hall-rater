@@ -9,7 +9,6 @@ export async function clearUsersTable() {
   await pool.query("TRUNCATE TABLE users CASCADE");
 }
 
-
 export async function clearReviewsTable() {
   await pool.query("TRUNCATE TABLE reviews CASCADE");
 }
