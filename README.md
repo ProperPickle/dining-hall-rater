@@ -55,14 +55,25 @@ npx playwright install
 ```
 You must then create a .env.test file. Configure its variables in the same structure as the .env.test.example file, making sure to use the keys for the test database and a test JWT key. **DO NOT USE THE DATABASE KEY AND JWT KEY THAT ARE USED IN PRODUCTION.** You can generate a random JWT key at https://randomkeygen.com/jwt-secret.
 
+Before you run any tests, make sure that you are not running development on the frontend and/or backend (i.e. you stopped any active npm run dev processes in both). **Leaving either running while testing may cause tests to access the production database, which we do not want.** \
 To run every test, use the following command
 ```
 npx playwright test
 ```
 
-To run a specific test, use the following command
+To run a specific test file, use the following command
 ```
-npx playwright test < test-file-name, such as newtest.spec.ts >
+npx playwright test <test-file-name, such as newtest.spec.ts>
+```
+
+If you would like to run an individual test or a describe test block, use the following command
+```
+npx playwright test -g <regex to match test name(s)>
+```
+
+For instance, if you wished to run a test labeled "valid account deletion"
+```
+npx playwright test -g "\bvalid account deletion"
 ```
 
 Alternatively, if you are developing in the VSCode editor, you can install Microsoft's "Playwright Test for VSCode" extension. This adds UI features that makes running individual tests and tracing through isolated test sessions easier.
