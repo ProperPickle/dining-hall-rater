@@ -2,33 +2,7 @@ import { useState, useEffect } from 'react';
 import DiningHallCard from './DiningHallCard.tsx'
 import './DiningHallList.css'
 
-export default function DiningHallList({itemRefs, diningHalls, setDiningHalls, selectedId, setSelectedId}) {
-    const [loading, setLoading] = useState(true);
-
-    // Get all of the dining halls from the database's locations table
-    useEffect(() => {
-        const getAllDiningHalls = async () => {
-            try {
-                const getLocationsResults = await fetch("/api/auth/locations", {
-                    method: "GET"
-                });
-
-                if (!getLocationsResults.ok) {
-                    throw new Error();
-                }
-
-                const getLocationsResultsJSON = await getLocationsResults.json();
-                const {locations} = getLocationsResultsJSON;
-                setDiningHalls(locations);
-                setLoading(false);
-            } catch (getLocationsError) {
-                console.error("Error getting locations:", getLocationsError);
-            }
-        }
-
-        getAllDiningHalls();
-    },[]);
-
+export default function DiningHallList({itemRefs, diningHalls, loading, selectedId, setSelectedId}) {
 
     return (
         <div className="dining-hall-cards">

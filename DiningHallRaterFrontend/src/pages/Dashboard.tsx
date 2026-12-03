@@ -9,12 +9,37 @@ import './Dashboard.css';
 const { Button } = ReactBootstrap;
 
 function Dashboard({user, setUser}) {
- const [diningHalls, setDiningHalls] = useState([]);
-
   const navigate = useNavigate();
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
+  const [diningHalls, setDiningHalls] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Get all of the dining halls from the database's locations table
+  useEffect(() => {
+    const getAllDiningHalls = async () => {
+      try {
+          const getLocationsResults = await fetch("/api/auth/locations", {
+              method: "GET"
+          });
+
+          if (!getLocationsResults.ok) {
+              throw new Error();
+          }
+
+          const getLocationsResultsJSON = await getLocationsResults.json();
+          const {locations} = getLocationsResultsJSON;
+          setDiningHalls(locations);
+          setLoading(false);
+      } catch (getLocationsError) {
+          console.error("Error getting locations:", getLocationsError);
+      }
+    }
+
+    getAllDiningHalls();
+  },[]);
+  
   const handleMarkerClick = (id: number) => {
     setSelectedId(id);
     itemRefs.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -92,7 +117,7 @@ function Dashboard({user, setUser}) {
         <DiningHallList
           itemRefs={itemRefs}
           diningHalls={diningHalls}
-          setDiningHalls={setDiningHalls}
+          loading={loading}
           selectedId={selectedId}
           setSelectedId={setSelectedId}
         />
