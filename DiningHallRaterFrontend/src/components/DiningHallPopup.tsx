@@ -18,7 +18,7 @@ interface DiningHallPopupProps {
     }
 }
 
-const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, address, description, location_id}}: DiningHallPopupProps) => {
+const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, address, description}}: DiningHallPopupProps) => {
     const [rating, setRating] = useState(0);
     const averageRating = num_ratings > 0
         ? calculateAverageRating(num_ratings, sum_ratings)
@@ -32,7 +32,6 @@ const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, addr
         <article className="dininghall-info-window">
             <img className="dininghall-info-image" src={image} alt={name} />
             <div className="dininghall-info-content">
-                <h2>{location_id}</h2>
                 <h2 className="dininghall-info-name">{name}</h2>
                 {address && <p className="dininghall-info-address">{address}</p>}
                 {description && <p className="dininghall-info-description">{description}</p>}
