@@ -206,6 +206,69 @@ router.post('/reviews', verifyUser, async (req, res) => {
     }
 })
 
+// (Author: Andre Bayucan) To update the number of review ratings and sum of all ratings for each location when a review is updated or deleted, I used the following prompt to create a trigger function in the database.
+// [GenAI Use] Prompt: “I am developing a database table to store dining hall locations, and there is also a table for reviews. Users post reviews for specific dining halls, and a review is linked to its corresponding location with a location_id foreign key. Reviews have a column for a rating from 1-5. In the locations table, there are columns to track num_ratings (the number of ratings per location) and sum_ratings (the sum of all ratings for that location). How would an SQL query creating a function to update these counts look like when the reviews table changes, and what would be the query to link this function to a trigger for the reviews table?”
+// [GenAI Use] LLM Response Start
+/*  
+CREATE OR REPLACE FUNCTION update_location_ratings()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Handle new review inserted
+    IF (TG_OP = 'INSERT') THEN
+        UPDATE locations
+        SET 
+            num_ratings = num_ratings + 1,
+            sum_ratings = sum_ratings + NEW.rating
+        WHERE id = NEW.location_id;
+        RETURN NEW;
+
+    -- Handle existing review updated
+    ELSIF (TG_OP = 'UPDATE') THEN
+        -- If the review stayed on the same location, apply the rating difference
+        IF (OLD.location_id = NEW.location_id) THEN
+            UPDATE locations
+            SET sum_ratings = sum_ratings + (NEW.rating - OLD.rating)
+            WHERE id = NEW.location_id;
+        -- If the review moved to a different location, decrement old and increment new
+        ELSE
+            UPDATE locations
+            SET 
+                num_ratings = num_ratings - 1,
+                sum_ratings = sum_ratings - OLD.rating
+            WHERE id = OLD.location_id;
+
+            UPDATE locations
+            SET 
+                num_ratings = num_ratings + 1,
+                sum_ratings = sum_ratings + NEW.rating
+            WHERE id = NEW.location_id;
+        END IF;
+        RETURN NEW;
+
+    -- Handle review deleted
+    ELSIF (TG_OP = 'DELETE') THEN
+        UPDATE locations
+        SET 
+            num_ratings = num_ratings - 1,
+            sum_ratings = sum_ratings - OLD.rating
+        WHERE id = OLD.location_id;
+        RETURN OLD;
+    END IF;
+
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER reviews_rating_sync_trigger
+AFTER INSERT OR UPDATE OF rating, location_id OR DELETE
+ON reviews
+FOR EACH ROW
+EXECUTE FUNCTION update_location_ratings();
+*/
+// [GenAI Use] LLM Response End
+// [GenAI Use] Reflection: Reflecting on this, I should have specified that our system would allow not edits, so we only needed to handle POST and DELETE requests. The code looks correct otherwise, so I trimmed the update part, renamed some of the function and variable names, and tried typing out the entire query on my own to get a feel for how creating such functions works. Through this process, I have come to realize just how human-readable SQL is, and I understand that “NEW” and “OLD” are useful keywords that can be used to access data before and after a specified operation. Since I want to get more into backend development, I would like to practice creating queries like this on my own in the future.
+
+
 // Delete a user's own review
 router.delete('/reviews/:review_id', verifyUser, async (req, res) => {
     try {
