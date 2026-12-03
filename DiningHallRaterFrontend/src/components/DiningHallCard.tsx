@@ -32,13 +32,18 @@ export default function DiningHallCard({ location }) {
               <span className="fw-semibold">{averageRating.toFixed(2)}</span>
             )}
           </div>
-          <Button variant="primary" size="lg" className="w-25 fw-semibold">Add Review</Button>
-          <Button 
-            variant="primary" 
-            size="lg" 
-            className="w-30 fw-semibold"
-            onClick={() => navigate(`/dining-halls/${location.location_id}`)}  
-          >View Reviews</Button>
+          <div className="d-flex gap-2">
+            <Button variant="primary" className="flex-fill fw-semibold">
+              Add Review
+            </Button>
+            <Button
+              variant="outline-primary"
+              className="flex-fill fw-semibold"
+              onClick={() => navigate(`/dining-halls/${location.location_id}`)}
+            >
+              View Reviews
+            </Button>
+          </div>
         </Card.Body>
       </Card>
     </>
