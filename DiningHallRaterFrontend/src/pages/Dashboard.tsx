@@ -10,7 +10,7 @@ const { Button } = ReactBootstrap;
 
 function Dashboard({user, setUser}) {
   const navigate = useNavigate();
-  const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const itemRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const [diningHalls, setDiningHalls] = useState([]);
