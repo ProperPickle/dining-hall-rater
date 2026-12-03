@@ -4,7 +4,7 @@ import { Button, Card } from "react-bootstrap";
 import { Rating } from "react-simple-star-rating";
 import { shortenNumber, calculateAverageRating } from "../Helpers";
 
-export default function DiningHallCard({onSpecialClick, location }) {
+export default function DiningHallCard({onSpecialClick, location, signedIn }) {
   // Rating metrics
   const [averageRating, setAverageRating] = useState(null);
   const [totalRatings, setTotalRatings] = useState(0);
@@ -33,8 +33,8 @@ export default function DiningHallCard({onSpecialClick, location }) {
             )}
           </div>
           <div className="d-flex gap-2">
-            {false && <Button variant="primary" size="lg" className="flex-fill fw-semibold" onClick={() => navigate('/signup')}>Add Review</Button> 
-          || true && <Button variant="primary" size="lg" className="flex-fill fw-semibold" onClick={() => {onSpecialClick(location.location_id);} }>Add Review</Button>}
+            {!signedIn && <Button variant="primary" size="lg" className="flex-fill fw-semibold" onClick={() => navigate('/signup')}>Add Review</Button> 
+          || signedIn && <Button variant="primary" size="lg" className="flex-fill fw-semibold" onClick={() => {onSpecialClick(location.location_id);} }>Add Review</Button>}
             <Button
               variant="outline-primary"
               className="flex-fill fw-semibold"

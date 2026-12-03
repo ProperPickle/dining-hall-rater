@@ -120,6 +120,7 @@ function Dashboard({user, setUser}) {
           loading={loading}
           selectedId={selectedId}
           setSelectedId={setSelectedId}
+          signedIn={user}
         />
         <div className="map-container">
           <Map locations={diningHalls} onMarkerClick={handleMarkerClick} />
