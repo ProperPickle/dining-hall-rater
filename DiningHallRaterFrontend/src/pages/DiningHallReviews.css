@@ -1,0 +1,136 @@
+/* ==========================================================
+   Reviews page — modeled on a "customer reviews" widget:
+   summary row, then white cards with avatar, name, time, stars.
+   Scoped to <main aria-label="Reviews-Page">.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
+
+main[aria-label="Reviews-Page"] h1 {
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4vw, 1.85rem);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  text-wrap: balance;           /* evens out line lengths when it wraps */
+  margin: 1.5rem 0 0.5rem !important;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--card-line);
+}
+
+/* Back button */
+main[aria-label="Reviews-Page"] .btn-outline-secondary {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue, #1393d4);
+  background: transparent;
+  border: 1.5px solid var(--blue, #1393d4);
+  border-radius: 4px;
+  padding: 0.35rem 0.9rem;
+}
+main[aria-label="Reviews-Page"] .btn-outline-secondary:hover,
+main[aria-label="Reviews-Page"] .btn-outline-secondary:focus-visible {
+  background: var(--blue, #1393d4);
+  border-color: var(--blue, #1393d4);
+  color: #fff;
+}
+main[aria-label="Reviews-Page"] .btn-outline-secondary:focus-visible {
+  outline: 3px solid var(--navy, #14233c);
+  outline-offset: 2px;
+}
+
+/* Title + summary row */
+main[aria-label="Reviews-Page"] h1 {
+  font-weight: 900;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  letter-spacing: -0.01em;
+  margin: 1.25rem 0 0.25rem !important;
+}
+.reviews-summary {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.reviews-summary-score {
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+.reviews-summary-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Loading / empty states */
+main[aria-label="Reviews-Page"] > p {
+  color: var(--muted);
+}
+
+/* Review card */
+.review-card {
+  background: #fff;
+  border: 1px solid var(--card-line);
+  border-radius: 4px;
+  box-shadow: 0 1px 6px rgba(20, 35, 60, 0.12);
+  padding: 1.1rem 1.25rem 1.2rem;
+  margin-bottom: 1.1rem;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+.review-avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+.review-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.review-author {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.review-time {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.review-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.rating-score {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-text {
+  max-width: 62ch;
+  margin: 0;
+  color: #3b4658;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .review-card { padding: 0.95rem 1rem 1rem; }
+  .review-avatar { width: 42px; height: 42px; font-size: 1.2rem; }
+}

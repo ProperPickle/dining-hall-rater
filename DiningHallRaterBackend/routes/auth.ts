@@ -159,9 +159,10 @@ router.get('/reviews', async (req, res) => {
         const offset = ((page - 1) * perPage);
         let paramsList = [];
         let query = `
-            SELECT reviews.*, users.name AS poster_name
+            SELECT reviews.*, users.name AS poster_name, locations.name AS location_name
             FROM reviews
             JOIN users ON reviews.poster_id = users.user_id
+            JOIN locations ON reviews.location_id = locations.location_id
         `;
 
         if (locationId != null) {
