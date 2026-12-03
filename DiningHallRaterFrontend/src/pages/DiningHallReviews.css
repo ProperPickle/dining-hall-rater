@@ -1,3 +1,16 @@
+/* [GenAI Use] Prompt: "here is my current UI for the reviews page of my dining hall rating app. here are the components for the reviews page, make me a css file to jazz it up" (screenshot attached) */
+/* [GenAI Use] Prompt: "i dont like how it looks. propose a new look that looks similar to the photo provided" (screenshots attached) */
+/* [GenAI Use] Prompt: "give me another css for the title" */
+/* [GenAI Use] Prompt: "the button has no background" (screenshot attached, after a question about the dashboard button disappearing) */
+/* [GenAI Use] LLM Response Start
+   full stylesheet: scoped page styles, back button, title, summary row,
+   review cards (avatar, meta, stars, text), responsive rules, and
+   fallback values for the CSS variables
+   [...]
+   [GenAI Use] LLM Response End 
+   [GenAI Use] Reflection: Looking at the code, and the style results that it generated on the page, I believe that it is what I imagined for our reviews page to look like. I think giving a screenshot of an example for how it should look really helped Claude generate a CSS file close to the idea I had for the page.
+   */
+
 /* ==========================================================
    Reviews page — modeled on a "customer reviews" widget:
    summary row, then white cards with avatar, name, time, stars.

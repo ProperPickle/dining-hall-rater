@@ -1,3 +1,9 @@
+/* [GenAI Use] Prompt: "Here is my code for sign up (a React Signup component with email and password inputs). I want to make it look better, either give me some links on how or the code." */
+/* [GenAI Use] LLM Response Start */
+/* [...] */
+/* [GenAI Use] LLM Response End */
+/* [GenAI Use] Reflection: After giving Claude the source code for the names of the React Components I used, Claude made the sign up page classic and simple just the way I wanted it to look. */
+
 .signup-page {
   min-height: 100vh;
   display: flex;

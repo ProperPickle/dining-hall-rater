@@ -1,3 +1,14 @@
+// [GenAI Use] Prompt: "here is my current UI for the reviews page of my dining hall rating app. here are the components for the reviews page, make me a css file to jazz it up" (screenshot of the page and the original JSX attached)
+// [GenAI Use] Prompt: "i dont like how it looks. propose a new look that looks similar to the photo provided" (screenshots of the page and a reference reviews widget attached)
+// [GenAI Use] LLM Response Start
+// avatarColor() and timeAgo() helper functions
+// average rating calculation and the summary row (score, stars, review count)
+// review card markup: avatar initial, name, relative time, stars, text
+// heading using optional chaining with a fallback for the dining hall name
+// [...]
+// [GenAI Use] LLM Response End
+// [GenAI Use] Reflection: After looking over the generated code, I think it works well off the base I had initially provided to Claude. With the limited time left and my limited knowledge of the backend dates for the reviews, it is exactly how I pictured the reviews to look. 
+
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import * as ReactBootstrap from 'react-bootstrap';
