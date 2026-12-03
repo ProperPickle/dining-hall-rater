@@ -23,6 +23,8 @@ const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, addr
     const averageRating = num_ratings > 0
         ? calculateAverageRating(num_ratings, sum_ratings)
         : null;
+    const [text, setText] = useState('');
+
 
     const handleRating = (rate: number) => {
         setRating(rate);
@@ -50,6 +52,13 @@ const DiningHallPopup = ({location: {num_ratings, sum_ratings, image, name, addr
                         Add Review
                     </Button>
                 </div>
+                <input
+        id="name-input"
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Enter a review (optional)"
+      />
             </div>
         </article>
     );
