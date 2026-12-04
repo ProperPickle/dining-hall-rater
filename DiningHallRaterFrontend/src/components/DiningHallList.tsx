@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import DiningHallCard from './DiningHallCard.tsx'
 import './DiningHallList.css'
 
-export default function DiningHallList({itemRefs, diningHalls, loading, selectedId, setSelectedId}) {
+export default function DiningHallList({itemRefs, diningHalls, loading, selectedId, setSelectedId, user}) {
 
     return (
         <div className="dining-hall-cards">
@@ -19,7 +19,7 @@ export default function DiningHallList({itemRefs, diningHalls, loading, selected
                     ref={(el) => { itemRefs.current[location.location_id] = el; }}
                     className={`hall-wrapper ${selectedId === location.location_id ? 'selected' : ''}`}
                 >
-                    <DiningHallCard location={location} />
+                    <DiningHallCard location={location} user={user} />
                 </div>
             ))
             }
