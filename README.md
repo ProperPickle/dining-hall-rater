@@ -94,4 +94,4 @@ Alternatively, if you are developing in the VSCode editor, you can install Micro
 
 ### Component diagram
 
-![Component diagram of the dining hall rater](DiningHallRaterFrontend/src/assets/uml-component-diagram-(1).svg)
+![Component diagram of the dining hall rater](dining-hall-rater/DiningHallRaterFrontend/src/assets/component_diagram_frontend.png)
