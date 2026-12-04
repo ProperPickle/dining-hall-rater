@@ -60,7 +60,7 @@ export default function DiningHallCard({ location }) {
       >
         <Modal.Header closeButton />
         <Modal.Body>
-          <RatingWindow location={location}/>
+          <RatingWindow location={location} onClose={() => setShowRatingWindow(false)} />
         </Modal.Body>
       </Modal>
     </>

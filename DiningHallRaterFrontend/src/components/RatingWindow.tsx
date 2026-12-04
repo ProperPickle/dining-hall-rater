@@ -3,6 +3,7 @@ import { Button } from 'react-bootstrap';
 import { Rating } from 'react-simple-star-rating';
 
 interface RatingWindowPopupProps {
+    onClose: () => void;
     location: {
         address: string;
         description: string;
@@ -15,7 +16,7 @@ interface RatingWindowPopupProps {
         sum_ratings: number;
     }
 }
-export default function RatingWindow({location: {location_id}}:RatingWindowPopupProps) {
+export default function RatingWindow({location: {location_id}, onClose}: RatingWindowPopupProps) {
 	const [rating, setRating] = useState(0);
 	const [text, setText] = useState("");
 
@@ -44,6 +45,7 @@ export default function RatingWindow({location: {location_id}}:RatingWindowPopup
                 throw new Error(postReviewResultJSON.message || 'Failed to post review');
             }
 
+            onClose();
         } catch (postReviewError) {
             console.error("An unexpected error occurred while posting the review.", postReviewError);
         }
