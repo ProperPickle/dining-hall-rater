@@ -15,8 +15,9 @@ interface RatingWindowPopupProps {
         num_ratings: number;
         sum_ratings: number;
     }
+    updateVisualRatingMetrics: (newRating: number) => void;
 }
-export default function RatingWindow({location: {location_id}, onClose}: RatingWindowPopupProps) {
+export default function RatingWindow({location: {location_id}, onClose, updateVisualRatingMetrics}: RatingWindowPopupProps) {
 	const [rating, setRating] = useState(0);
 	const [text, setText] = useState("");
 
@@ -46,6 +47,7 @@ export default function RatingWindow({location: {location_id}, onClose}: RatingW
             }
 
             onClose();
+            updateVisualRatingMetrics(rating);
         } catch (postReviewError) {
             alert("An unexpected error ocurred while trying to post your review. Please check the console log for more details.");
             console.error("An unexpected error occurred while posting the review.", postReviewError);
