@@ -92,10 +92,14 @@ Alternatively, if you are developing in the VSCode editor, you can install Micro
 
 ## Architecture
 
-### Component diagram Frontend
+### Component Diagram Frontend Components
 
 ![Component diagram of the dining hall rater](DiningHallRaterFrontend/src/assets/component_diagram_frontend.png)
 
-### Component diagram Backend
+### Component Diagram Backend Components
 
 ![Component diagram of the dining hall rater](DiningHallRaterFrontend/src/assets/component_diagram_backend.png)
+
+### Sequence Diagram Viewing Reviews
+
+![Component diagram of the dining hall rater](DiningHallRaterFrontend/src/assets/sequence_diagram_view_reviews.png)
