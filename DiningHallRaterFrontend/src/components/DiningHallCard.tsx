@@ -58,8 +58,9 @@ export default function DiningHallCard({ location }) {
         centered
         aria-labelledby="rating-window-title"
       >
+        <Modal.Header closeButton />
         <Modal.Body>
-          <RatingWindow />
+          <RatingWindow location={location}/>
         </Modal.Body>
       </Modal>
     </>
