@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
 import * as ReactBootstrap from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';

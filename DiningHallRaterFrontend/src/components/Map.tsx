@@ -4,7 +4,6 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import './Map.css';
 import 'leaflet/dist/leaflet.css';
 import { calculateAverageRating } from '../Helpers';
-import { Rating } from 'react-simple-star-rating';
 import DiningHallPopup from './DiningHallPopup.tsx'
 
 export default function Map({ locations, onMarkerClick, user }) {
