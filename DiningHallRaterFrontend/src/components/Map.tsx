@@ -1,3 +1,5 @@
+/* Leaflet is a great map library */
+
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import './Map.css';
 import 'leaflet/dist/leaflet.css';
