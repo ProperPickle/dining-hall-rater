@@ -36,13 +36,16 @@ function DiningHallReviews() {
     const navigate = useNavigate();
     const [reviews, setReviews] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [filterValue, setFilterValue] = useState(0);
     const average = reviews.length
         ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
         : 0;
 
     useEffect(() => {
         setLoading(true);
-        fetch(`/api/auth/reviews?locationId=${id}&perPage=50`)
+        if (filterValue == 0) {
+            console.log("arf");
+            fetch(`/api/auth/reviews?locationId=${id}&perPage=50`)
             .then(res => {
                 if (!res.ok) throw new Error('Failed to load reviews');
                 return res.json();
@@ -50,7 +53,25 @@ function DiningHallReviews() {
             .then(data => setReviews(data.reviews))
             .catch(err => console.error(err))
             .finally(() => setLoading(false));
-    }, [id]);
+        }
+        else {
+            console.log({filterValue});
+            fetch(`/api/auth/reviews?locationId=${id}&rating=${filterValue}&perPage=50`)
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to load reviews');
+                return res.json();
+            })
+            .then(data => setReviews(data.reviews))
+            .catch(err => console.error(err))
+            .finally(() => setLoading(false));
+        }
+        
+    }, [id, filterValue]);
+
+    const handleChange = (e) => {
+        setFilterValue(e.target.value);
+    }
+
 
     return (
         <main aria-label="Reviews-Page" className="p-3">
@@ -76,6 +97,18 @@ function DiningHallReviews() {
                     <span className="reviews-summary-count">
                         {reviews.length} review{reviews.length === 1 ? '' : 's'}
                     </span>
+                    <label>
+                        Filter ratings by score: 
+                        <select value={filterValue} onChange={handleChange}>
+                            <option value={0}>No filter</option>
+                            <option value={5}>5</option>
+                            <option value={4}>4</option>
+                            <option value={3}>3</option>
+                            <option value={2}>2</option>
+                            <option value={1}>1</option>
+
+                        </select>
+                    </label>
                 </div>
             )}
 
@@ -117,6 +150,11 @@ function DiningHallReviews() {
             )}
         </main>
     );
+}
+
+function filterReviews() {
+ 
+
 }
 
 export default DiningHallReviews;

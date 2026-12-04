@@ -182,10 +182,20 @@ router.get('/reviews', async (req, res) => {
             query += ` WHERE ${filterConditions.join(' AND ')}`
         }
 
+        if (rating != null) {
+            paramsList.push(rating);
+            filterConditions.push(`reviews.rating = $${paramsList.length}`);
+        }
+        
+        // Join together WHERE conditions that were specified, if any
+        if (filterConditions.length > 0) {
+            query += ` WHERE ${filterConditions.join(' AND ')}`
+        }   
+          
         paramsList.push(perPage, offset);
         query += ` ORDER BY reviews.created_at DESC LIMIT $${paramsList.length - 1} OFFSET $${paramsList.length}`;
 
-        const selectedReviews = await pool.query(query, paramsList);
+            const selectedReviews = await pool.query(query, paramsList);
         return res.status(200).json({page: page, perPage: perPage, reviews: selectedReviews.rows});
     } catch (reviewsError) {
         return res.status(500).json({message: 'Failed to fetch reviews.'});
