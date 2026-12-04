@@ -44,7 +44,6 @@ function DiningHallReviews() {
     useEffect(() => {
         setLoading(true);
         if (filterValue == 0) {
-            console.log("arf");
             fetch(`/api/auth/reviews?locationId=${id}&perPage=50`)
             .then(res => {
                 if (!res.ok) throw new Error('Failed to load reviews');
