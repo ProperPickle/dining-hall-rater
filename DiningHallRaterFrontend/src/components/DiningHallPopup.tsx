@@ -73,7 +73,7 @@ const DiningHallPopup = (props: DiningHallPopupProps) => {
             >
                 <Modal.Header closeButton />
                 <Modal.Body>
-                    <RatingWindow location={location} onClose={() => setShowRatingWindow(false)} />
+                    <RatingWindow location={location} onClose={() => setShowRatingWindow(false)} updateVisualRatingMetrics={() => {}}/>
                 </Modal.Body>
             </Modal>
         </div>

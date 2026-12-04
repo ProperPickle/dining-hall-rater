@@ -165,11 +165,21 @@ router.get('/reviews', async (req, res) => {
             JOIN users ON reviews.poster_id = users.user_id
             JOIN locations ON reviews.location_id = locations.location_id
         `;
-
+ 
         const filterConditions = [];
         if (locationId != null) {
             paramsList.push(locationId);
             filterConditions.push(`reviews.location_id = $${paramsList.length}`);
+        }
+
+        if (rating != null) {
+            paramsList.push(rating);
+            filterConditions.push(`reviews.rating = $${paramsList.length}`);
+        }
+
+        // Join together WHERE conditions that were specified, if any
+        if (filterConditions.length > 0) {
+            query += ` WHERE ${filterConditions.join(' AND ')}`
         }
 
         if (rating != null) {
