@@ -181,16 +181,6 @@ router.get('/reviews', async (req, res) => {
         if (filterConditions.length > 0) {
             query += ` WHERE ${filterConditions.join(' AND ')}`
         }
-
-        if (rating != null) {
-            paramsList.push(rating);
-            filterConditions.push(`reviews.rating = $${paramsList.length}`);
-        }
-        
-        // Join together WHERE conditions that were specified, if any
-        if (filterConditions.length > 0) {
-            query += ` WHERE ${filterConditions.join(' AND ')}`
-        }   
           
         paramsList.push(perPage, offset);
         query += ` ORDER BY reviews.created_at DESC LIMIT $${paramsList.length - 1} OFFSET $${paramsList.length}`;
