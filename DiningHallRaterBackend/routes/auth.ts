@@ -144,6 +144,7 @@ router.get('/reviews', async (req, res) => {
     try {
         let page = parseInt(req?.query?.page) || 1;
         let perPage = parseInt(req?.query?.perPage) || 10;
+        let rating = parseInt(req?.query?.rating) || null;
         const locationId = parseInt(req?.query?.locationId) || null;
 
         if (perPage > 10000) {
@@ -164,10 +165,21 @@ router.get('/reviews', async (req, res) => {
             JOIN users ON reviews.poster_id = users.user_id
             JOIN locations ON reviews.location_id = locations.location_id
         `;
-
+ 
+        const filterConditions = [];
         if (locationId != null) {
             paramsList.push(locationId);
-            query += ` WHERE reviews.location_id = $${paramsList.length}`;
+            filterConditions.push(`reviews.location_id = $${paramsList.length}`);
+        }
+
+        if (rating != null) {
+            paramsList.push(rating);
+            filterConditions.push(`reviews.rating = $${paramsList.length}`);
+        }
+
+        // Join together WHERE conditions that were specified, if any
+        if (filterConditions.length > 0) {
+            query += ` WHERE ${filterConditions.join(' AND ')}`
         }
 
         paramsList.push(perPage, offset);
