@@ -3,7 +3,6 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import './Map.css';
 import 'leaflet/dist/leaflet.css';
-import { calculateAverageRating } from '../Helpers';
 import DiningHallPopup from './DiningHallPopup.tsx'
 
 export default function Map({ locations, onMarkerClick, user }) {
@@ -18,11 +17,6 @@ export default function Map({ locations, onMarkerClick, user }) {
 
       {locations.map((location) => {
         if (!location.lat || !location.lng) return null;
-
-        const averageRating =
-          location.num_ratings >= 1
-            ? Number(calculateAverageRating(location.num_ratings, location.sum_ratings))
-            : null;
 
         return (
           <Marker
