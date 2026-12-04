@@ -10,16 +10,27 @@ export default function DiningHallCard(props) {
   // Rating metrics
   const [averageRating, setAverageRating] = useState(null);
   const [totalRatings, setTotalRatings] = useState(0);
+  const [summedRatings, setSummedRatings] = useState(0);
   const [showRatingWindow, setShowRatingWindow] = useState(false);
   const navigate = useNavigate();
 
   // On initial mount, set average rating, and round it to two decimal places
   useEffect(() => {
-    if (location.num_ratings >= 1) {
-      setTotalRatings(location.num_ratings);
-      setAverageRating(calculateAverageRating(location.num_ratings, location.sum_ratings));
-    }
+    setTotalRatings(location.num_ratings);
+    setSummedRatings(location.sum_ratings);
   }, []);
+
+  // Instantaneously update displayed average when, for example, a user's review submission changes the number of ratings
+  useEffect(() => {
+    if (totalRatings >= 1) {
+      setAverageRating(calculateAverageRating(totalRatings, summedRatings));
+    }
+  }, [totalRatings]);
+
+  function updateVisualRatingMetrics(newRating) {
+    setTotalRatings(prev => prev + 1);
+    setSummedRatings(prev => prev + newRating);
+  }
 
   return (
     <>
@@ -63,7 +74,7 @@ export default function DiningHallCard(props) {
       >
         <Modal.Header closeButton />
         <Modal.Body>
-          <RatingWindow location={location} onClose={() => setShowRatingWindow(false)} />
+          <RatingWindow location={location} onClose={() => setShowRatingWindow(false)} updateVisualRatingMetrics={updateVisualRatingMetrics} />
         </Modal.Body>
       </Modal>
     </>
