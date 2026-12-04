@@ -47,6 +47,7 @@ export default function RatingWindow({location: {location_id}, onClose}: RatingW
 
             onClose();
         } catch (postReviewError) {
+            alert("An unexpected error ocurred while trying to post your review. Please check the console log for more details.");
             console.error("An unexpected error occurred while posting the review.", postReviewError);
         }
     }

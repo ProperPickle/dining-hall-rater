@@ -5,7 +5,8 @@ import { Rating } from "react-simple-star-rating";
 import { shortenNumber, calculateAverageRating } from "../Helpers";
 import RatingWindow from "./RatingWindow";
 
-export default function DiningHallCard({ location }) {
+export default function DiningHallCard(props) {
+  const { location } = props;
   // Rating metrics
   const [averageRating, setAverageRating] = useState(null);
   const [totalRatings, setTotalRatings] = useState(0);
@@ -35,13 +36,15 @@ export default function DiningHallCard({ location }) {
             )}
           </div>
           <div className="d-flex gap-2">
+            {props.user && (
             <Button
               variant="primary"
               className="flex-fill fw-semibold"
-              onClick={() => setShowRatingWindow(true)}
+              onClick={() => {setShowRatingWindow(true)}}
             >
               Add Review
             </Button>
+            )}
             <Button
               variant="outline-primary"
               className="flex-fill fw-semibold"

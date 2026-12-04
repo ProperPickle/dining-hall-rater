@@ -5,7 +5,7 @@ import { calculateAverageRating } from '../Helpers';
 import { Rating } from 'react-simple-star-rating';
 import DiningHallPopup from './DiningHallPopup.tsx'
 
-export default function Map({ locations, onMarkerClick }) {
+export default function Map({ locations, onMarkerClick, user }) {
   const uclaPosition = [34.07, -118.44]; // [latitude, longitude]
 
   return (
@@ -30,7 +30,7 @@ export default function Map({ locations, onMarkerClick }) {
             eventHandlers={{ click: () => onMarkerClick(location.location_id) }}
           >
             <Popup>
-                <DiningHallPopup location={location} />
+                <DiningHallPopup location={location} user={user} />
             </Popup>
           </Marker>
         );

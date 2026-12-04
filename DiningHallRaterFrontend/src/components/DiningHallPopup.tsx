@@ -7,6 +7,11 @@ import RatingWindow from "./RatingWindow";
 
 
 interface DiningHallPopupProps {
+    user: {
+        user_id: number;
+        name: string;
+        email: string;
+    } | null;
     location: {
         address: string;
         description: string;
@@ -20,17 +25,14 @@ interface DiningHallPopupProps {
     }
 }
 
-const DiningHallPopup = ({location}: DiningHallPopupProps) => {
-    const [rating, setRating] = useState(0);
+const DiningHallPopup = (props: DiningHallPopupProps) => {
+    const {location} = props;
     const [showRatingWindow, setShowRatingWindow] = useState(false);
     const {num_ratings, sum_ratings, image, name, address, description} = location;
     const averageRating = num_ratings > 0
         ? calculateAverageRating(num_ratings, sum_ratings)
         : null;
 
-    const handleRating = (rate: number) => {
-        setRating(rate);
-    };
 
     return (
         <div className="dininghall-info-window">
@@ -51,6 +53,7 @@ const DiningHallPopup = ({location}: DiningHallPopupProps) => {
                     <span className="fw-semibold">{averageRating.toFixed(2)}</span>
                     )}
                 </div>
+                {props.user && (
                     <Button
                         variant="primary"
                         size="lg"
@@ -59,6 +62,7 @@ const DiningHallPopup = ({location}: DiningHallPopupProps) => {
                     >
                         Add Review
                     </Button>
+                )}
                 </div>
             </div>
             <Modal
