@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
-import { Button, Card } from "react-bootstrap";
+import { Button, Card, Modal } from "react-bootstrap";
 import { Rating } from "react-simple-star-rating";
 import { shortenNumber, calculateAverageRating } from "../Helpers";
+import RatingWindow from "./RatingWindow";
 
 export default function DiningHallCard({ location }) {
   // Rating metrics
   const [averageRating, setAverageRating] = useState(null);
   const [totalRatings, setTotalRatings] = useState(0);
+  const [showRatingWindow, setShowRatingWindow] = useState(false);
   const navigate = useNavigate();
 
   // On initial mount, set average rating, and round it to two decimal places
@@ -33,7 +35,11 @@ export default function DiningHallCard({ location }) {
             )}
           </div>
           <div className="d-flex gap-2">
-            <Button variant="primary" className="flex-fill fw-semibold">
+            <Button
+              variant="primary"
+              className="flex-fill fw-semibold"
+              onClick={() => setShowRatingWindow(true)}
+            >
               Add Review
             </Button>
             <Button
@@ -46,6 +52,17 @@ export default function DiningHallCard({ location }) {
           </div>
         </Card.Body>
       </Card>
+      <Modal
+        show={showRatingWindow}
+        onHide={() => setShowRatingWindow(false)}
+        centered
+        aria-labelledby="rating-window-title"
+      >
+        <Modal.Header closeButton />
+        <Modal.Body>
+          <RatingWindow location={location} onClose={() => setShowRatingWindow(false)} />
+        </Modal.Body>
+      </Modal>
     </>
   );
 }
